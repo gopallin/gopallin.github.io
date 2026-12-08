@@ -1,6 +1,6 @@
 baseURL = "https://gopallin.github.io/"
 languageCode = "zh-tw"
-title = "A Litte More Every Day"
+title = "Every Second Counts."
 theme = "github-style"
 pygmentsCodeFences = true
 pygmentsUseClasses = true
