@@ -10,7 +10,7 @@
         <a href="{{ .RelPermalink }}">
           {{- .Title -}}{{ with .Params.summary }} - {{ . }}{{ end }}
         </a>
-        {{ if eq $current .File.Path }} &lt;- 現在位置{{ end }}
+        {{ if eq $current .File.Path }} &lt;- You Are Here!{{ end }}
       </li>
     {{- end -}}
   {{- end -}}
