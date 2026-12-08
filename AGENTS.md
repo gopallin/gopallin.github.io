@@ -192,3 +192,9 @@ Always read this `GEMINI.md` file thoroughly before initiating any development t
 - Display format: `<Title> - <Summary>` (summary only when available).
 - Uses `site.GetPage` + `.RelPermalink` and keeps current-page marker via `.File.Path`.
 - nvim_series shortcode note: use `.Params.summary` instead of `.Summary` to avoid recursive summary rendering when posts include the same shortcode.
+
+## Update 2026-12-08 (unified series shortcode)
+- `nvim_series.html`, `keyboard_series.html` and `phoneclaw_series.html` were merged into `layouts/shortcodes/series.html`; the notes above describe the old per-series files.
+- Usage: `{{< series "nvim_" >}}` — the argument is a filename prefix under `content/post/`, and every post matching it is listed (ordered by `.Pages.ByWeight`).
+- A new series needs no new shortcode: name the posts with a shared prefix and call `{{< series "<prefix>" >}}`.
+- The `.Params.summary` rule above still applies.

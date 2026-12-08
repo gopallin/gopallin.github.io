@@ -9,6 +9,8 @@ weight = 0
 draft = false
 +++
 
+{{< series "phoneclaw" >}}
+
 ---
 
 大約是在今年年初(2026)的時候，當時養龍蝦一事橫空出世，我也心血來潮想要體驗一次龍蝦養殖員。只是一直對其安全性的疑慮讓我不敢養在公司電腦，轉而把目光放在手邊就有的樹莓派(Raspberry Pi Zero 2 W)，並且選了 zeroClaw 做撘配。最後 RPi claw 是撘起來了，只可惜因為 RPi zero 2 W 僅支援 2.4GHz，讓我無法放在公司 24/7🥲

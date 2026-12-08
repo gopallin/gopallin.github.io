@@ -1,8 +1,11 @@
+{{- /* Usage: {{< series "nvim_" >}} — lists every post whose filename starts with the given prefix. */ -}}
+{{- $prefix := printf "post/%s" (.Get 0) -}}
 {{- $current := .Page.File.Path -}}
+{{- $section := site.GetPage "post" -}}
 <p>系列文章</p>
 <ul>
-  {{- range where site.RegularPages "Section" "post" -}}
-    {{- if strings.HasPrefix .File.Path "post/keyboard_" -}}
+  {{- range $section.Pages.ByWeight -}}
+    {{- if strings.HasPrefix .File.Path $prefix -}}
       <li>
         <a href="{{ .RelPermalink }}">
           {{- .Title -}}{{ with .Params.summary }} - {{ . }}{{ end }}

@@ -9,7 +9,7 @@ weight = 4
 draft = false
 +++
 
-{{< keyboard_series >}}
+{{< series "keyboard_" >}}
 
 ---
 
