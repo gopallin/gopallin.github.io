@@ -6,6 +6,7 @@ tags = ["ai", "claw"]
 cover = ""
 summary = "Android 手機養龍蝦"
 weight = 1
+upcoming = ["養殖手冊", "龍蝦昏迷中"]
 draft = false
 +++
 
