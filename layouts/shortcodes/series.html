@@ -1,5 +1,5 @@
 {{- /*
-  Usage: {{< series "nvim_" >}} — lists every post whose filename starts with the given prefix.
+  Usage: {{< series "nvim" >}} — lists every post whose filename starts with the given prefix.
   Unwritten chapters: set `upcoming = ["..."]` in the front matter of the series' first post (lowest weight).
 */ -}}
 {{- $prefix := printf "post/%s" (.Get 0) -}}

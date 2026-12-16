@@ -10,7 +10,7 @@ upcoming = ["我的下一步: 加上球?!"]
 draft = false
 +++
 
-{{< series "keyboard_" >}}
+{{< series "keyboard" >}}
 
 ---
 
