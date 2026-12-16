@@ -31,10 +31,10 @@ require("lazy").setup({
 ```
 
 2. 新增 `styles.lua`
-```bash
+```bash {open=true}
 nvim ~/.config/nvim/lua/config/styles.lua
 ```
-```lua
+```lua {open=true}
 -- ~/.config/nvim/lua/config/styles.lua
 vim.cmd.colorscheme("anysphere")
 ```
@@ -49,7 +49,7 @@ load_files('config', {
 ```
 
 4. 同步安裝
-```bash
+```bash {open=true}
 :Lazy sync
 ```
 

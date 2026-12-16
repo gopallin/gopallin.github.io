@@ -203,3 +203,7 @@ Always read this `GEMINI.md` file thoroughly before initiating any development t
 - To announce chapters that have no post yet, set `upcoming = ["Chapter A", "Chapter B"]` in the front matter of the series' first post (lowest `weight`, e.g. `phoneclaw_overview.md`). They appear as plain text at the end of the list on every post in the series.
 - When the chapter is published, remove it from `upcoming`; otherwise it is listed twice.
 - Number `weight` from 1: Hugo treats `weight = 0` as unset and sorts it last.
+
+## Update 2026-12-16 (code block default state)
+- Code blocks are collapsed by default. To open one on page load, add an attribute to the fence: ` ```text {open=true} `.
+- Hugo writes the attribute onto the `div.highlight` wrapper, and `static/js/code-blocks.js` reads it from there; no render hook is involved.

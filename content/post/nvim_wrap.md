@@ -20,7 +20,7 @@ draft = false
 這是一個我在 VS Code 就很喜歡的小功能，主要就是把原本需要按兩次的符號變成一次就好😆苦於找不到適合的 plugin，就自己來做一個了
 
 1. 新增 Wrap 功能
-```bash
+```bash {open=true}
 nvim ~/.config/nvim/lua/utility/wrap.lua
 ```
 
@@ -50,7 +50,7 @@ return M
 ```
 
 2. 綁定快捷鍵，編輯快捷鍵設定檔
-```bash
+```bash {open=true}
 nvim ~/.config/nvim/lua/config/keybindings.lua
 ```
 

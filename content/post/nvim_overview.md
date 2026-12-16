@@ -23,7 +23,7 @@ draft = false
 剛好我也在研究分離式鍵盤，兩者搭配起來，整體開發工作流確實更流暢。
 
 ## 安裝 Neovim
-```bash
+```bash {open=true}
 brew install neovim
 ```
 
@@ -49,7 +49,7 @@ brew install neovim
 ## 設定 Options
 
 1. 建立 `options.lua`，集中管理 Neovim 的基礎行為（縮排、搜尋、行號、剪貼簿等）。
-```bash
+```bash {open=true}
 mkdir -p ~/.config/nvim/lua/config
 nvim ~/.config/nvim/lua/config/options.lua
 ```
@@ -91,11 +91,11 @@ vim.opt.foldlevel = 99    -- Start with all folds open
 ```
 
 2. 再建立 `lua/init.lua`，統一載入設定模組。
-```bash
+```bash {open=true}
 nvim ~/.config/nvim/lua/init.lua
 ```
 
-```lua
+```lua {open=true}
 -- ~/.config/nvim/lua/init.lua
 local function load_files(path, files)
     for _, file in ipairs(files) do
