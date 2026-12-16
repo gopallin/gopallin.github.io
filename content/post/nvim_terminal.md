@@ -21,7 +21,7 @@ draft = false
 ---
 
 1. 新增 Terminal 功能
-```bash
+```bash {open=true}
 mkdir -p ~/.config/nvim/lua/utility
 nvim ~/.config/nvim/lua/utility/terminal.lua
 ```
@@ -129,7 +129,7 @@ end
 ```
 
 2. 綁定快捷鍵，編輯快捷鍵設定檔
-```bash
+```bash {open=true}
 nvim ~/.config/nvim/lua/config/keybindings.lua
 ```
 

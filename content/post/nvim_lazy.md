@@ -45,7 +45,7 @@ draft = false
 ### 安裝步驟
 
 1) 修改 `init.lua` 載入 `lazy`：
-```lua
+```lua {open=true}
 -- ~/.config/nvim/lua/init.lua
 load_files('plugins', {
   'lazy',
@@ -53,7 +53,7 @@ load_files('plugins', {
 ```
 
 2) 新增 `lazy.lua`（後續插件都可放在這裡，或拆分成多個檔案）：
-```bash
+```bash {open=true}
 mkdir -p ~/.config/nvim/lua/plugins
 nvim ~/.config/nvim/lua/plugins/lazy.lua
 ```

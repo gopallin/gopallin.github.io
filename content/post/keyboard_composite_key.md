@@ -139,7 +139,7 @@ draft = false
 
 3.  用 qmk json2c 將 .json 轉成 .c
 
-```bash
+```bash {open=true}
 qmk json2c ~/Downloads/bluebell_swoop_layout_split_3x5_3_{DATE}.json -o keymap.c
 ```
 
