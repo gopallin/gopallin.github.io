@@ -198,3 +198,8 @@ Always read this `GEMINI.md` file thoroughly before initiating any development t
 - Usage: `{{< series "nvim_" >}}` — the argument is a filename prefix under `content/post/`, and every post matching it is listed (ordered by `.Pages.ByWeight`).
 - A new series needs no new shortcode: name the posts with a shared prefix and call `{{< series "<prefix>" >}}`.
 - The `.Params.summary` rule above still applies.
+
+## Update 2026-12-16 (upcoming chapters in series)
+- To announce chapters that have no post yet, set `upcoming = ["Chapter A", "Chapter B"]` in the front matter of the series' first post (lowest `weight`, e.g. `phoneclaw_overview.md`). They appear as plain text at the end of the list on every post in the series.
+- When the chapter is published, remove it from `upcoming`; otherwise it is listed twice.
+- Number `weight` from 1: Hugo treats `weight = 0` as unset and sorts it last.
