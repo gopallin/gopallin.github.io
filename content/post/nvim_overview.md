@@ -9,7 +9,7 @@ weight = 1
 draft = false
 +++
 
-{{< series "nvim_" >}}
+{{< series "nvim" >}}
 
 ---
 
