@@ -1,43 +1,89 @@
 .code-block {
+  position: relative;
   margin: 16px 0;
   overflow: hidden;
-  border: 1px solid var(--color-border-primary, #d0d7de);
+  background: var(--color-canvas-subtle, #f6f8fa);
   border-radius: 6px;
 }
 
 .code-block > summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
+  gap: 8px;
+  padding: 6px 12px;
   color: var(--color-text-secondary, #57606a);
+  font-size: 14px;
+  list-style: none;
   cursor: pointer;
-  background: var(--color-canvas-subtle, #f6f8fa);
   user-select: none;
 }
 
-.code-block > summary::marker {
-  color: var(--color-text-tertiary, #6e7781);
+.code-block > summary::-webkit-details-marker {
+  display: none;
+}
+
+.code-block > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 0 2px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
 }
 
 .code-block > pre {
   margin: 0;
   border: 0;
-  border-top: 1px solid var(--color-border-primary, #d0d7de);
-  border-radius: 0;
 }
 
 .code-block-copy {
-  padding: 2px 8px;
+  display: inline-flex;
+  margin-left: auto;
+  padding: 6px;
   color: inherit;
-  font: inherit;
   cursor: pointer;
   background: transparent;
-  border: 1px solid var(--color-border-primary, #d0d7de);
-  border-radius: 4px;
+  border: 0;
+  border-radius: 6px;
 }
 
 .code-block-copy:hover {
   color: var(--color-text-link, #0969da);
-  border-color: currentColor;
+}
+
+/* Open: no header bar, the controls float over the top-right corner. */
+.code-block[open] > summary {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  gap: 4px;
+  padding: 0 0 0 8px;
+  background: var(--color-canvas-subtle, #f6f8fa);
+  border: 1px solid var(--color-border-primary, #d0d7de);
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.code-block[open] > summary::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.code-block[open] > summary > span {
+  display: none;
+}
+
+.code-block[open]:hover > summary,
+.code-block[open] > summary:focus-visible,
+.code-block[open] > summary:focus-within {
+  opacity: 1;
+}
+
+/* Touch devices cannot hover, so keep the controls visible. */
+@media (hover: none) {
+  .code-block[open] > summary {
+    opacity: 1;
+  }
 }
