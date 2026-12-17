@@ -91,9 +91,7 @@ keyboard</a></div></div></div><div class="Box-body px-5 pb-5" style=z-index:1><a
 </span></span><span class=line><span class=cl>    <span class=p>]</span>
 </span></span><span class=line><span class=cl>  <span class=p>],</span>
 </span></span><span class=line><span class=cl>  <span class=nt>&#34;author&#34;</span><span class=p>:</span> <span class=s2>&#34;&#34;</span>
-</span></span><span class=line><span class=cl><span class=p>}</span>
-</span></span></code></pre></div><ol start=3><li>用 qmk json2c 將 .json 轉成 .c</li></ol><div class=highlight open><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>qmk json2c ~/Downloads/bluebell_swoop_layout_split_3x5_3_<span class=o>{</span>DATE<span class=o>}</span>.json -o keymap.c
-</span></span></code></pre></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>QMK_KEYBOARD_H</span><span class=cp>
+</span></span><span class=line><span class=cl><span class=p>}</span></span></span></code></pre></div><ol start=3><li>用 qmk json2c 將 .json 轉成 .c</li></ol><div data-code-open><div class=highlight open><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>qmk json2c ~/Downloads/bluebell_swoop_layout_split_3x5_3_<span class=o>{</span>DATE<span class=o>}</span>.json -o keymap.c</span></span></code></pre></div></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>QMK_KEYBOARD_H</span><span class=cp>
 </span></span></span><span class=line><span class=cl><span class=cp>#if __has_include(&#34;keymap.h&#34;)
 </span></span></span><span class=line><span class=cl><span class=cp>#    include &#34;keymap.h&#34;
 </span></span></span><span class=line><span class=cl><span class=cp>#endif

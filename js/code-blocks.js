@@ -30,9 +30,8 @@
 
       var details = document.createElement("details");
       details.className = "code-block";
-      // Hugo puts fence attributes such as {open=true} on the wrapper div.
-      var wrapper = pre.closest(".highlight");
-      details.open = !!wrapper && wrapper.getAttribute("open") === "true";
+      // Set by render-codeblock.html for fences marked {open=true}.
+      details.open = pre.closest("[data-code-open]") !== null;
 
       var summary = document.createElement("summary");
       var label = document.createElement("span");
