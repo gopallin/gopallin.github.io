@@ -1,27 +1,39 @@
 {{- /*
-  Usage: {{< series "nvim" >}} — lists every post whose filename starts with the given prefix.
-  Unwritten chapters: set `upcoming = ["..."]` in the front matter of the series' first post (lowest weight).
+  Usage: {{< series "nvim" >}} — lists every post whose filename starts with the given prefix, by weight.
+  Posts with `draft = true` are listed as plain-text upcoming chapters.
+  Production builds leave drafts out of .Pages, so their front matter is read from disk.
 */ -}}
 {{- $prefix := printf "post/%s" (.Get 0) -}}
 {{- $current := .Page.File.Path -}}
-{{- $section := site.GetPage "post" -}}
-{{- $first := false -}}
-<p>系列文章</p>
-<ul>
-  {{- range $section.Pages.ByWeight -}}
-    {{- if strings.HasPrefix .File.Path $prefix -}}
-      {{- if not $first }}{{ $first = . }}{{ end -}}
-      <li>
-        <a href="{{ .RelPermalink }}">
-          {{- .Title -}}{{ with .Params.summary }} - {{ . }}{{ end }}
-        </a>
-        {{ if eq $current .File.Path }} &lt;- You Are Here!{{ end }}
-      </li>
+{{- $unweighted := 1000000 -}}{{- /* Hugo sorts weight 0 last; do the same */ -}}
+{{- $items := slice -}}
+{{- range (site.GetPage "post").Pages.ByWeight -}}
+  {{- if and (strings.HasPrefix .File.Path $prefix) (not .Draft) -}}
+    {{- $items = $items | append (dict "path" .File.Path "title" .Title "summary" .Params.summary "weight" (.Weight | default $unweighted) "link" .RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- range readDir "content/post" -}}
+  {{- $path := printf "post/%s" .Name -}}
+  {{- if and (strings.HasPrefix $path $prefix) (strings.HasSuffix $path ".md") -}}
+    {{- $raw := readFile (printf "content/%s" $path) -}}
+    {{- if strings.HasPrefix $raw "+++" -}}
+      {{- $meta := index (split $raw "+++") 1 | transform.Unmarshal (dict "format" "toml") -}}
+      {{- if $meta.draft -}}
+        {{- $items = $items | append (dict "path" $path "title" $meta.title "summary" $meta.summary "weight" ($meta.weight | default $unweighted | int) "link" "") -}}
+      {{- end -}}
+    {{- else -}}
+      {{- errorf "series: content/%s must use TOML front matter (+++)" $path -}}
     {{- end -}}
   {{- end -}}
-  {{- with $first -}}
-    {{- range .Params.upcoming -}}
-      <li>{{ . }}（upcoming）</li>
-    {{- end -}}
+{{- end -}}
+<p>系列文章</p>
+<ul>
+  {{- range sort $items "weight" -}}
+    {{- $label := .title -}}
+    {{- with .summary }}{{ $label = printf "%s - %s" $label . }}{{ end -}}
+    <li>
+      {{ if .link }}<a href="{{ .link }}">{{ $label }}</a>{{ else }}{{ $label }}（upcoming）{{ end }}
+      {{ if eq $current .path }} &lt;- You Are Here!{{ end }}
+    </li>
   {{- end -}}
 </ul>

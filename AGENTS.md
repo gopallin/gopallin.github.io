@@ -49,12 +49,12 @@ This is the source code for my personal blog, built using the static site genera
 
     Example:
     ```toml
-    ---
-    title: "My New Post"
-    date: 2025-12-18T10:00:00+00:00
-    draft: false
-    tags: ["tech", "new"]
-    ---
+    +++
+    title = "My New Post"
+    date = 2025-12-18T10:00:00+00:00
+    draft = false
+    tags = ["tech", "new"]
+    +++
 
     This is the content of my new post.
     ```
@@ -125,7 +125,7 @@ Always read this `GEMINI.md` file thoroughly before initiating any development t
 
 <h3> 4.2. Front Matter</h3>
 
-- Each post begins with a TOML block for metadata, enclosed by `---`.
+- Each post begins with a TOML block for metadata, enclosed by `+++`.
 - **Key Fields**:
   - `title` (string): The title of the post.
   - `date` (datetime): The publication date and time (e.g., `2025-12-18T16:04:15+08:00`).
@@ -134,12 +134,12 @@ Always read this `GEMINI.md` file thoroughly before initiating any development t
 
 - **Example Front Matter**:
   ```toml
-  ---
-  title: "My Awesome Post"
-  date: 2025-12-18T16:04:15+08:00
-  draft: false
-  tags: ["hugo", "development", "guide"]
-  ---
+  +++
+  title = "My Awesome Post"
+  date = 2025-12-18T16:04:15+08:00
+  draft = false
+  tags = ["hugo", "development", "guide"]
+  +++
 
   Your post content starts here.
   ```
@@ -199,9 +199,11 @@ Always read this `GEMINI.md` file thoroughly before initiating any development t
 - A new series needs no new shortcode: name the posts with a shared prefix and call `{{< series "<prefix>" >}}`.
 - The `.Params.summary` rule above still applies.
 
-## Update 2026-12-16 (upcoming chapters in series)
-- To announce chapters that have no post yet, set `upcoming = ["Chapter A", "Chapter B"]` in the front matter of the series' first post (lowest `weight`, e.g. `phoneclaw_overview.md`). They appear as plain text at the end of the list on every post in the series.
-- When the chapter is published, remove it from `upcoming`; otherwise it is listed twice.
+## Update 2026-12-17 (upcoming chapters in series)
+- To announce a chapter, add its post with `draft = true`. `series` lists it as plain text marked `（upcoming）`, sorted by `weight` among the published posts. This replaces the old `upcoming = [...]` array.
+- To publish it, set `draft = false`; the entry becomes a link. Its `date` must not be in the future, or Hugo skips the post and it disappears from the list.
+- The `title` and `summary` of every pushed draft in a series are public. Keep a draft uncommitted if it should not be announced.
+- Production builds drop drafts from `.Pages`, so `series.html` reads their front matter from disk. Series posts must therefore use TOML front matter (`+++`); anything else fails the build.
 - Number `weight` from 1: Hugo treats `weight = 0` as unset and sorts it last.
 
 ## Update 2026-12-16 (code block default state)
