@@ -49,7 +49,7 @@ Here's a [link to Google](https://www.google.com).
 
 You can include code blocks like this:
 
-```go
+```go {open=false}
 package main
 
 import "fmt"
@@ -87,6 +87,7 @@ Here is a sentence with a footnote reference[^1]. You can also add another footn
 
 ## Images
 
+![Placeholder Image](/images/github-mark.png "50%")
 ![Placeholder Image](/images/github-mark.png "A sample placeholder image")
 
 ## Tables
