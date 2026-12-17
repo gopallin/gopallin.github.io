@@ -1,0 +1,9 @@
+{{- /* `open` is a boolean HTML attribute: --minify turns both open="true" and
+       open="false" into a bare `open`. Resolve the value here and expose it as
+       data-code-open, which static/js/code-blocks.js reads. */ -}}
+{{- $code := (transform.HighlightCodeBlock .).Wrapped -}}
+{{- if eq (printf "%v" .Attributes.open) "true" -}}
+<div data-code-open>{{ $code }}</div>
+{{- else -}}
+{{ $code }}
+{{- end -}}
