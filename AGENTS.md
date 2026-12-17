@@ -206,4 +206,5 @@ Always read this `GEMINI.md` file thoroughly before initiating any development t
 
 ## Update 2026-12-16 (code block default state)
 - Code blocks are collapsed by default. To open one on page load, add an attribute to the fence: ` ```text {open=true} `.
-- Hugo writes the attribute onto the `div.highlight` wrapper, and `static/js/code-blocks.js` reads it from there; no render hook is involved.
+- `layouts/_default/_markup/render-codeblock.html` turns it into `data-code-open`, which `static/js/code-blocks.js` reads. Do not read the `open` attribute itself: `--minify` reduces both `open="true"` and `open="false"` to a bare `open`.
+- `hugo server` does not minify, so check attribute-dependent changes against a `hugo --minify` build too.
