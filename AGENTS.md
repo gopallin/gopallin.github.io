@@ -210,3 +210,13 @@ Always read this `GEMINI.md` file thoroughly before initiating any development t
 - Code blocks are collapsed by default. To open one on page load, add an attribute to the fence: ` ```text {open=true} `.
 - `layouts/_default/_markup/render-codeblock.html` turns it into `data-code-open`, which `static/js/code-blocks.js` reads. Do not read the `open` attribute itself: `--minify` reduces both `open="true"` and `open="false"` to a bare `open`.
 - `hugo server` does not minify, so check attribute-dependent changes against a `hugo --minify` build too.
+
+## Update 2026-12-17 (Series tab)
+- A **Series** tab sits right of **Posts** in `layouts/partials/menus.html` and `mobile-menus.html` (copies of the theme's partials). It links to `/series/` (`content/series/_index.md`), and its counter is the number of series.
+- `/series/` lists every series automatically: `partials/series-names.html` collects the argument of each `{{< series "..." >}}` call under `content/post/`. No config is needed for a new series.
+- A series' display name is the `[...]` prefix of its lowest-weight post's title, e.g. `[Neovim] basic settings` → `Neovim`.
+- Name series posts `<prefix>_<chapter>.md`. Membership is a plain filename-prefix match, so `nvim2_x.md` would be counted in `nvim`.
+- `/series/` renders one card per series (the same Box as the home page's "Popular posts", one per row). A card lists its chapters numbered 1, 2, 3 without the `[...]` prefix, and dims upcoming ones.
+- `partials/series-items.html` holds the chapter lookup (published + drafts read from disk). The `series` shortcode and the `/series/` page both call it.
+- The theme defines `posts` with a global `define`, so a layout cannot override it. That is why `layouts/partials/user-profile.html` overrides the theme partial with one extra branch: `else if eq .Section "series"`. Keep it in sync if the theme submodule is updated.
+- The Posts tab is selected only when `.Section` is `post`. Before this change it matched any section page.

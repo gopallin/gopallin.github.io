@@ -1,0 +1,49 @@
+{{- /*
+  Body of /series/: one full-width card per series (same Box as the home page's "Popular posts").
+  Series are found by partials/series-names.html; a post belongs to a series by filename prefix,
+  so always name posts <prefix>_<chapter>.md — "nvim2_x.md" would otherwise be counted in "nvim".
+*/ -}}
+<div class="mt-4">
+  <ol class="d-flex flex-wrap list-style-none gutter-condensed mb-4">
+    {{- range partial "series-names.html" . }}
+    {{- $items := partial "series-items.html" . -}}
+    {{- $published := where $items "link" "!=" "" -}}
+    {{- /* "[Neovim] basic settings" -> "Neovim"; falls back to the prefix */ -}}
+    {{- $name := . -}}
+    {{- with findRESubmatch `^\[([^\]]+)\]` (index $items 0).title 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
+    {{- $latest := "" -}}
+    {{- range $published }}{{ with site.GetPage .path }}{{ if or (not $latest) (.Lastmod.After $latest.Lastmod) }}{{ $latest = . }}{{ end }}{{ end }}{{ end }}
+    <li class="col-12 mb-3 d-flex flex-content-stretch">
+      <div class="Box pinned-item-list-item d-flex p-4 width-full public source">
+        <div class="pinned-item-list-item-content d-flex flex-column width-full">
+          <div class="d-flex width-full flex-items-center position-relative">
+            <svg class="octicon octicon-stack mr-2 text-gray flex-shrink-0" viewBox="0 0 16 16" version="1.1" width="20" height="20">
+              <path fill-rule="evenodd" d="M7.122.392a1.75 1.75 0 011.756 0l5.003 2.902c.83.481.83 1.68 0 2.162L8.878 8.358a1.75 1.75 0 01-1.756 0L2.119 5.456a1.25 1.25 0 010-2.162L7.122.392zM8.125 1.69a.25.25 0 00-.25 0l-4.63 2.685 4.63 2.685a.25.25 0 00.25 0l4.63-2.685-4.63-2.685zM1.601 7.789a.75.75 0 011.025-.273l5.249 3.044a.25.25 0 00.25 0l5.249-3.044a.75.75 0 01.752 1.298l-5.248 3.044a1.75 1.75 0 01-1.756 0L1.874 8.814A.75.75 0 011.6 7.789zm0 3.5a.75.75 0 011.025-.273l5.249 3.044a.25.25 0 00.25 0l5.249-3.044a.75.75 0 01.752 1.298l-5.248 3.044a1.75 1.75 0 01-1.756 0l-5.248-3.044a.75.75 0 01-.273-1.025z"></path>
+            </svg>
+            {{- /* <h3>, like the Posts list, so both titles are 20px at every width (.f3 drops to 18px below 768px) */}}
+            <h3 class="wb-break-all flex-auto min-width-0 mb-0">
+              {{ with $published }}<a href="{{ (index . 0).link }}">{{ $name }}</a>{{ else }}{{ $name }}{{ end }}
+            </h3>
+          </div>
+          <ol class="pinned-item-desc f4 mt-3 mb-4 pl-4" style="list-style-type: decimal;">
+            {{- range $items }}
+            {{- $title := replaceRE `^\[[^\]]+\]\s*` "" .title }}
+            {{- if .link }}
+            <li class="mb-2 text-gray"><a href="{{ .link }}">{{ $title }}</a>{{ with .summary }} - {{ . }}{{ end }}</li>
+            {{- else }}
+            <li class="mb-2 text-gray" style="opacity: .5;">{{ $title }}（upcoming）</li>
+            {{- end }}
+            {{- end }}
+          </ol>
+          <p class="mb-0 f5 text-gray" style="margin-top: auto;">
+            {{ len $published }} posts{{ with sub (len $items) (len $published) }} · {{ . }} upcoming{{ end }}
+            {{- with $latest }} · Updated
+            <relative-time datetime="{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}" class="no-wrap">{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</relative-time>
+            {{- end }}
+          </p>
+        </div>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</div>
