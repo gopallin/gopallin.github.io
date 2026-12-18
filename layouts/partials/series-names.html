@@ -1,0 +1,13 @@
+{{- /*
+  Returns every series prefix in use, sorted: the argument of each {{< series "..." >}} call under content/post.
+  A new series therefore shows up on /series/ as soon as one post calls the shortcode.
+*/ -}}
+{{- $names := slice -}}
+{{- range readDir "content/post" -}}
+  {{- if strings.HasSuffix .Name ".md" -}}
+    {{- range findRESubmatch `\{\{<\s*series\s+"([^"]+)"\s*>\}\}` (readFile (printf "content/post/%s" .Name)) -}}
+      {{- $names = $names | append (index . 1) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return sort (uniq $names) -}}

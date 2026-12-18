@@ -1,0 +1,29 @@
+{{- /*
+  Returns the chapters of one series, sorted by weight.
+  Context: the series prefix, e.g. "nvim" — every content/post/<prefix>*.md belongs to it.
+  Each item: dict path, title, summary, weight, link ("" for a draft, i.e. an upcoming chapter).
+  Production builds leave drafts out of .Pages, so their front matter is read from disk.
+*/ -}}
+{{- $prefix := printf "post/%s" . -}}
+{{- $unweighted := 1000000 -}}{{- /* Hugo sorts weight 0 last; do the same */ -}}
+{{- $items := slice -}}
+{{- range (site.GetPage "post").Pages.ByWeight -}}
+  {{- if and (strings.HasPrefix .File.Path $prefix) (not .Draft) -}}
+    {{- $items = $items | append (dict "path" .File.Path "title" .Title "summary" .Params.summary "weight" (.Weight | default $unweighted) "link" .RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- range readDir "content/post" -}}
+  {{- $path := printf "post/%s" .Name -}}
+  {{- if and (strings.HasPrefix $path $prefix) (strings.HasSuffix $path ".md") -}}
+    {{- $raw := readFile (printf "content/%s" $path) -}}
+    {{- if strings.HasPrefix $raw "+++" -}}
+      {{- $meta := index (split $raw "+++") 1 | transform.Unmarshal (dict "format" "toml") -}}
+      {{- if $meta.draft -}}
+        {{- $items = $items | append (dict "path" $path "title" $meta.title "summary" $meta.summary "weight" ($meta.weight | default $unweighted | int) "link" "") -}}
+      {{- end -}}
+    {{- else -}}
+      {{- errorf "series: content/%s must use TOML front matter (+++)" $path -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return sort $items "weight" -}}
